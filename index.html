@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>২০ দিনে ৩০০০ টাকা</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d2b1f;
+            background-image: radial-gradient(circle at 20% 30%, #1b4d38, #0a2419);
+            padding: 16px;
+            margin: 0;
+        }
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: #f2f8f4;
+            border-radius: 48px 48px 32px 32px;
+            padding: 24px 18px 28px;
+            box-shadow: 0 30px 45px rgba(0,0,0,0.7), 0 0 0 2px #f7d875 inset, 0 0 0 4px #1d4d37 inset;
+            transition: all 0.2s;
+            backdrop-filter: blur(2px);
+        }
+        h1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #f7fbf9;
+            background: #1c4f39;
+            padding: 12px 10px 10px;
+            border-radius: 60px;
+            margin-top: -38px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 0 #0b2d1e, 0 12px 20px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 0 #0a281b;
+            line-height: 1.2;
+            border: 1px solid #fad974;
+        }
+        h1 span {
+            background: #fad974;
+            color: #123d28;
+            font-size: 1.7rem;
+            padding: 0 14px;
+            border-radius: 60px;
+            box-shadow: inset 0 -3px 0 #a57d34;
+        }
+        .subhead {
+            text-align: center;
+            font-weight: 600;
+            background: #e3f1e9;
+            padding: 8px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 0 auto 16px;
+            font-size: 1rem;
+            color: #14422b;
+            border: 1px solid #bdd6c7;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            width: auto;
+        }
+        .target-box {
+            background: #133d2b;
+            border-radius: 80px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            border: 1px solid #f7cf6b;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.5), 0 6px 0 #0b2a1c;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .target-box span:last-child {
+            background: #fad974;
+            color: #0f3522;
+            padding: 6px 22px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            box-shadow: inset 0 -4px 0 #b38736;
+            line-height: 1.3;
+        }
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 10px 0 18px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: #3e7a5e #d6e8de;
+        }
+        .grid::-webkit-scrollbar {
+            width: 5px;
+        }
+        .grid::-webkit-scrollbar-track {
+            background: #d6e8de;
+            border-radius: 20px;
+        }
+        .grid::-webkit-scrollbar-thumb {
+            background: #2e6b4c;
+            border-radius: 20px;
+        }
+        .day-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 10px 12px 10px 18px;
+            border-radius: 60px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04), 0 2px 0 #c3d9cd;
+            border: 1px solid #d6e8dd;
+            transition: 0.15s;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .day-row:hover {
+            background: #fafffd;
+            border-color: #b1cfbf;
+        }
+        .day-label {
+            font-weight: 700;
+            color: #0f3b27;
+            font-size: 0.95rem;
+            min-width: 60px;
+        }
+        .day-amount {
+            font-weight: 700;
+            background: #e9f3ed;
+            padding: 2px 16px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            color: #0b3420;
+            min-width: 60px;
+            text-align: center;
+            border: 1px solid #c7dcd0;
+        }
+        .status-badge {
+            background: #e4eee7;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #1d4f36;
+            letter-spacing: 0.3px;
+            min-width: 70px;
+            text-align: center;
+            border: 1px solid #c2d6c9;
+        }
+        .status-badge.done {
+            background: #b6e0cb;
+            color: #0a3d25;
+            border-color: #79b397;
+        }
+        .btn-complete {
+            background: #fad974;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #1b402c;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #b38736, 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.08s linear;
+            border: 1px solid #f3cd64;
+            letter-spacing: 0.2px;
+            min-width: 88px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            line-height: 1;
+        }
+        .btn-complete:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #b38736;
+        }
+        .btn-complete:disabled {
+            opacity: 0.6;
+            transform: translateY(4px);
+            box-shadow: none;
+            pointer-events: none;
+            background: #b9cfc1;
+            border-color: #97b1a2;
+            color: #1d462f;
+        }
+        .progress-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #d9ebe2;
+            padding: 10px 16px;
+            border-radius: 60px;
+            margin: 6px 0 14px;
+            gap: 8px;
+            border: 1px solid #b5d2c0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .progress-text {
+            font-weight: 600;
+            color: #103d28;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .progress-text strong {
+            background: #124b31;
+            color: white;
+            padding: 0 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            min-width: 40px;
+            text-align: center;
+        }
+        .reset-btn {
+            background: #342a1a;
+            color: #f7efd0;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 0 #1c150b;
+            transition: 0.08s linear;
+            border: 1px solid #5e4c2c;
+            letter-spacing: 0.5px;
+        }
+        .reset-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        .prize-area {
+            background: #f7e7b0;
+            border-radius: 60px;
+            padding: 18px 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #244d32;
+            border: 2px dashed #bb943e;
+            margin-top: 8px;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            line-height: 1.4;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .prize-area.completed {
+            background: #facc15;
+            border: 3px solid #b5821e;
+            color: #1a3b1f;
+            font-size: 1.4rem;
+            animation: pop 0.5s ease;
+            box-shadow: 0 0 0 3px #ffe28b;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.92); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 500;
+            color: #1a5739;
+            background: #cbe0d4;
+            padding: 6px 10px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            border: 1px solid #acc9b9;
+            letter-spacing: 0.3px;
+        }
+        @media (max-width: 500px) {
+            .card { padding: 20px 12px 20px; }
+            h1 { font-size: 1.6rem; flex-wrap: wrap; }
+            .target-box { font-size: 1rem; }
+            .target-box span:last-child { font-size: 1.4rem; padding: 4px 16px; }
+            .day-row { padding: 8px 8px 8px 14px; }
+            .btn-complete { min-width: 70px; padding: 6px 10px; font-size: 0.7rem; }
+            .status-badge { min-width: 60px; font-size: 0.6rem; padding: 2px 8px; }
+            .day-amount { min-width: 50px; font-size: 0.8rem; }
+            .progress-text { font-size: 0.8rem; }
+            .prize-area { font-size: 0.95rem; padding: 14px 10px; }
+        }
+        @media (max-width: 380px) {
+            .day-label { min-width: 44px; font-size: 0.75rem; }
+            .day-amount { min-width: 40px; font-size: 0.7rem; }
+            .status-badge { min-width: 48px; font-size: 0.55rem; }
+            .btn-complete { min-width: 60px; font-size: 0.6rem; padding: 4px 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="card" id="app">
+    <h1>
+        <span>💰</span> ২০ দিনের চ্যালেঞ্জ
+    </h1>
+    <div style="display: flex; justify-content: center;">
+        <span class="subhead">🎯 ৩০০০ টাকা জমাতে হবে</span>
+    </div>
+
+    <div class="target-box">
+        <span>🎯 টার্গেট</span>
+        <span>৩০০০ ৳</span>
+    </div>
+
+    <div id="dayList" class="grid"></div>
+
+    <div class="progress-area">
+        <span class="progress-text">📊 জমা: <strong id="totalSaved">০</strong> ৳</span>
+        <span class="progress-text">📆 সম্পূর্ণ: <strong id="completedDays">০</strong>/২০</span>
+        <button class="reset-btn" id="resetBtn">⟳ রিসেট</button>
+    </div>
+
+    <div id="prizeDisplay" class="prize-area">
+        🏆 পুরস্কার: অপেক্ষা করুন...
+    </div>
+    <div class="footer">প্রতিদিনের টার্গেট পূর্ণ করুন এবং পুরস্কার পান!</div>
+</div>
+
+<script>
+    (function() {
+        const DAILY_TARGETS = [
+            150, 120, 180, 90, 200, 110, 170, 130, 190, 140,
+            160, 100, 210, 80, 220, 130, 150, 170, 140, 190
+        ];
+        const TOTAL_GOAL = 3000;
+        const DAYS = 20;
+
+        const dayListEl = document.getElementById('dayList');
+        const totalSavedEl = document.getElementById('totalSaved');
+        const completedDaysEl = document.getElementById('completedDays');
+        const prizeDisplay = document.getElementById('prizeDisplay');
+
+        function getSavedStatus() {
+            const stored = localStorage.getItem('dailySavingStatus');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length === DAYS) {
+                        return parsed;
+                    }
+                } catch (e) {}
+            }
+            return new Array(DAYS).fill(false);
+        }
+
+        function saveStatus(statusArray) {
+            localStorage.setItem('dailySavingStatus', JSON.stringify(statusArray));
+        }
+
+        let status = getSavedStatus();
+
+        function render() {
+            let completedCount = 0;
+            let totalSaved = 0;
+
+            let html = '';
+            for (let i = 0; i < DAYS; i++) {
+                const dayNum = i + 1;
+                const amount = DAILY_TARGETS[i];
+                const isDone = status[i] === true;
+
+                if (isDone) {
+                    completedCount++;
+                    totalSaved += amount;
+                }
+
+                const statusText = isDone ? '✅ সম্পন্ন' : '⬜ বাকি';
+                const statusClass = isDone ? 'status-badge done' : 'status-badge';
+                const disabledAttr = isDone ? 'disabled' : '';
+
+                html += `
+                    <div class="day-row" data-day="${i}">
+                        <span class="day-label">দিন ${dayNum}</span>
+                        <span class="day-amount">${amount} ৳</span>
+                        <span class="${statusClass}">${statusText}</span>
+                        <button class="btn-complete" data-index="${i}" ${disabledAttr}>
+                            ${isDone ? '✔ সম্পন্ন' : '✔ পূর্ণ করুন'}
+                        </button>
+                    </div>
+                `;
+            }
+
+            dayListEl.innerHTML = html;
+
+            totalSavedEl.textContent = totalSaved;
+            completedDaysEl.textContent = completedCount;
+
+            if (completedCount === DAYS) {
+                prizeDisplay.innerHTML = '🎉🎊 অভিনন্দন! আপনি ২০ দিনে ৩০০০ টাকা জমিয়েছেন! 🎊🎉 <br> 🏅 পুরস্কার: স্মার্ট সেভিংস ব্যাজ ও সনদ!';
+                prizeDisplay.classList.add('completed');
+            } else {
+                prizeDisplay.innerHTML = `🏆 পুরস্কার: ২০ দিন সম্পূর্ণ করলে পাবেন আকর্ষণীয় পুরস্কার! (বাকি ${DAYS - completedCount} দিন)`;
+                prizeDisplay.classList.remove('completed');
+            }
+
+            document.querySelectorAll('.btn-complete').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const index = parseInt(this.dataset.index, 10);
+                    if (status[index] === true) return;
+                    status[index] = true;
+                    saveStatus(status);
+                    render();
+                });
+            });
+        }
+
+        function resetAll() {
+            if (confirm('আপনি কি সব ডে রিসেট করতে চান? (সমস্ত অগ্রগতি মুছে যাবে)')) {
+                status = new Array(DAYS).fill(false);
+                saveStatus(status);
+                render();
+            }
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+        render();
+    })();
+</script>
+</body>
+</html>
